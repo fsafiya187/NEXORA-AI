@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<h3 class="mb-3">Decision <span class="grad">Support</span></h3>
+<div class="row g-3"><div class="col-lg-6"><form method="post" class="cardx">
+<p class="text-secondary small">Line 1: <code>Criterion:weight</code> list. Next lines: <code>Option: score, score...</code> (scores 1-10, same order).</p>
+<textarea class="form-control mb-3" name="data" rows="7">{{text}}</textarea><button class="btn btn-nx">Analyse</button></form></div>
+<div class="col-lg-6"><div class="cardx"><h5>Ranking</h5>
+{% if result %}{% for n,s in result %}<div class="mb-3"><div class="d-flex justify-content-between"><span>{{ '🏆 ' if loop.first }}{{n}}</span><b>{{s}}</b></div>
+<div class="progress"><div class="progress-bar" style="width:{{s*10}}%;background:linear-gradient(90deg,#7c5cff,#00d4ff)"></div></div></div>{% endfor %}
+<p class="text-secondary small mb-0">Recommended: <b>{{result[0][0]}}</b> (weighted average score).</p>{% else %}<p class="text-secondary">Results appear here.</p>{% endif %}</div></div></div>{% endblock %}

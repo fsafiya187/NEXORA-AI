@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block content %}
+<h3 class="mb-3">Smart <span class="grad">Tasks</span></h3>
+<form method="post" class="cardx mb-3"><div class="row g-2">
+<div class="col-md-3"><input class="form-control" name="title" placeholder="Task title" required></div>
+<div class="col-md-2"><select class="form-select" name="category">{% for c in ['Study','Work','Project','Health','Personal'] %}<option>{{c}}</option>{% endfor %}</select></div>
+<div class="col-md-2"><input class="form-control" type="number" min="1" max="5" name="importance" placeholder="Importance 1-5" required></div>
+<div class="col-md-2"><input class="form-control" type="number" step="0.5" min="0.5" name="effort" placeholder="Effort (hrs)" required></div>
+<div class="col-md-2"><input class="form-control" type="date" name="due_date" required></div>
+<div class="col-md-1"><button class="btn btn-nx w-100">Add</button></div></div></form>
+<div class="cardx table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Task</th><th>Category</th><th>Due</th><th>Priority</th><th>Status</th><th></th></tr></thead><tbody>
+{% for t in tasks %}<tr><td>{{t.title}}</td><td>{{t.category}}</td><td>{{t.due_date}}</td>
+<td><span class="badge bg-{{ 'danger' if t.label=='High' else 'warning' if t.label=='Medium' else 'success' }}">{{t.label}} ({{t.score}})</span></td>
+<td>{% if t.status=='done' %}<span class="badge bg-success">Done</span>{% elif t.overdue %}<span class="badge bg-danger">Overdue</span>{% else %}<span class="badge bg-info">Open</span>{% endif %}</td>
+<td class="text-end">{% if t.status=='open' %}<a class="btn btn-sm btn-outline-success" href="{{ url_for('task_action',tid=t.id,action='done') }}"><i class="bi bi-check2"></i></a>{% endif %}
+<a class="btn btn-sm btn-outline-danger" href="{{ url_for('task_action',tid=t.id,action='delete') }}"><i class="bi bi-trash"></i></a></td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}

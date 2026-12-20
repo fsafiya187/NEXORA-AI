@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<h3 class="mb-3">Notes &amp; <span class="grad">Reminders</span></h3>
+<form method="post" class="cardx mb-3"><div class="row g-2"><div class="col-md-6"><input class="form-control" name="content" placeholder="Write a note" required></div>
+<div class="col-md-4"><input class="form-control" type="datetime-local" name="remind_at"></div><div class="col-md-2"><button class="btn btn-nx w-100">Save</button></div></div></form>
+<div class="row g-3">{% for n in notes %}<div class="col-md-4"><div class="cardx"><p>{{n.content}}</p>
+{% if n.remind_at %}<span class="badge bg-{{ 'danger' if n.remind_at<=now else 'info' }}"><i class="bi bi-alarm"></i> {{ 'Due now: ' if n.remind_at<=now }}{{n.remind_at.replace('T',' ')}}</span>{% endif %}
+<a class="float-end text-danger" href="{{ url_for('note_delete',nid=n.id) }}"><i class="bi bi-trash"></i></a></div></div>{% endfor %}</div>{% endblock %}

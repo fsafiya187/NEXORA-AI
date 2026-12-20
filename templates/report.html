@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<h3 class="mb-3">Weekly Performance <span class="grad">Report</span></h3><p class="text-secondary">Week ending {{t}}</p>
+<div class="row g-3 mb-3">
+<div class="col-md-3"><div class="cardx"><div class="text-secondary">Score</div><div class="stat">{{this_w}}</div><small>{{grade}}</small></div></div>
+<div class="col-md-3"><div class="cardx"><div class="text-secondary">Change vs last week</div><div class="stat {{ 'text-success' if diff>=0 else 'text-danger' }}">{{ '+' if diff>=0 }}{{diff}}</div></div></div>
+<div class="col-md-3"><div class="cardx"><div class="text-secondary">Tasks completed</div><div class="stat">{{done}}</div></div></div>
+<div class="col-md-3"><div class="cardx"><div class="text-secondary">Hours logged</div><div class="stat">{{hrs}}</div></div></div></div>
+<div class="row g-3"><div class="col-lg-6"><div class="cardx"><img class="ch" src="data:image/png;base64,{{ch.done}}"></div></div>
+<div class="col-lg-6"><div class="cardx"><h5>Insights</h5><ul>{% for s in tips %}<li class="mb-2">{{s}}</li>{% endfor %}</ul></div></div></div>
+<button class="btn btn-nx mt-3" onclick="window.print()">Print report</button>{% endblock %}

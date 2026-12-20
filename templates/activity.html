@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<h3 class="mb-3">Daily <span class="grad">Activity</span></h3>
+<form method="post" class="cardx mb-3"><div class="row g-2">
+<div class="col-md-3"><input class="form-control" type="date" name="day" value="{{today}}" required></div>
+<div class="col-md-3"><input class="form-control" name="activity" placeholder="Activity" required></div>
+<div class="col-md-2"><input class="form-control" type="number" step="0.5" name="hours" placeholder="Hours" required></div>
+<div class="col-md-2"><select class="form-select" name="category">{% for c in ['Study','Work','Project','Health','Leisure'] %}<option>{{c}}</option>{% endfor %}</select></div>
+<div class="col-md-2"><button class="btn btn-nx w-100">Log</button></div></div></form>
+<div class="row g-3"><div class="col-lg-5"><div class="cardx"><img class="ch" src="data:image/png;base64,{{ch}}"></div></div>
+<div class="col-lg-7"><div class="cardx table-responsive"><table class="table mb-0"><tr><th>Date</th><th>Activity</th><th>Category</th><th>Hours</th></tr>
+{% for r in rows %}<tr><td>{{r.day}}</td><td>{{r.activity}}</td><td>{{r.category}}</td><td>{{r.hours}}</td></tr>{% endfor %}</table></div></div></div>{% endblock %}

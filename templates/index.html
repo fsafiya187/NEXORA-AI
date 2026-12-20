@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block public %}
+<div class="container hero text-center">
+<h1 class="display-3 fw-bold grad">NEXORA AI</h1>
+<p class="lead text-secondary mt-3">Intelligent Personal Decision &amp; Productivity Assistant</p>
+<p class="mx-auto text-secondary" style="max-width:620px">Prioritise tasks smartly, track your day, measure your productivity score and decide better with data.</p>
+<a href="{{ url_for('register') }}" class="btn btn-nx btn-lg px-5 mt-3">Get Started</a>
+<a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg px-5 mt-3 ms-2">Login</a>
+<div class="row g-4 mt-5 text-start">
+{% for ic,t,d in [('stars','Smart Priority','Algorithm ranks tasks by importance, deadline and effort.'),('graph-up-arrow','Productivity Score','Weekly score with comparison to last week.'),('signpost-split','Decision Matrix','Weighted scoring to compare options objectively.')] %}
+<div class="col-md-4"><div class="cardx float"><i class="bi bi-{{ic}} fs-1 grad"></i><h5 class="mt-2">{{t}}</h5><p class="text-secondary mb-0">{{d}}</p></div></div>{% endfor %}
+</div></div>{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<h3>Hello, <span class="grad">{{ g.user['name'] }}</span></h3><p class="text-secondary">Here is your productivity overview.</p>
+<div class="row g-3 mb-3">
+<div class="col-lg-3 col-6"><div class="cardx text-center"><div class="ring" style="--v:{{score}}"><span>{{score}}</span></div><div class="mt-2 small text-secondary">Productivity score</div></div></div>
+<div class="col-lg-3 col-6"><div class="cardx h-100"><div class="text-secondary">Pending</div><div class="stat">{{pending}}</div></div></div>
+<div class="col-lg-3 col-6"><div class="cardx h-100"><div class="text-secondary">Overdue</div><div class="stat text-danger">{{overdue}}</div></div></div>
+<div class="col-lg-3 col-6"><div class="cardx h-100"><div class="text-secondary">This week vs last</div><div class="stat {{ 'text-success' if diff>=0 else 'text-danger' }}">{{ '+' if diff>=0 }}{{diff}}</div><small class="text-secondary">Last week: {{last}} | Completed: {{done}}</small></div></div></div>
+<div class="row g-3 mb-3">
+<div class="col-lg-4"><div class="cardx"><img class="ch" src="data:image/png;base64,{{ch.done}}"></div></div>
+<div class="col-lg-4"><div class="cardx"><img class="ch" src="data:image/png;base64,{{ch.hours}}"></div></div>
+<div class="col-lg-4"><div class="cardx">{% if ch.cats %}<img class="ch" src="data:image/png;base64,{{ch.cats}}">{% else %}No data{% endif %}</div></div></div>
+<div class="row g-3"><div class="col-lg-7"><div class="cardx"><h5>Recommended next tasks</h5>
+{% for t in top %}<div class="d-flex justify-content-between border-bottom border-secondary py-2"><span>{{t.title}} {% if t.overdue %}<span class="badge bg-danger">Overdue</span>{% endif %}</span><span class="badge bg-{{ 'danger' if t.label=='High' else 'warning' if t.label=='Medium' else 'success' }}">{{t.label}} · {{t.score}}</span></div>{% else %}<p class="text-secondary">No open tasks.</p>{% endfor %}</div></div>
+<div class="col-lg-5"><div class="cardx"><h5><i class="bi bi-robot"></i> AI Suggestions</h5><ul class="mb-0">{% for s in tips %}<li class="mb-2">{{s}}</li>{% endfor %}</ul></div></div></div>
+{% endblock %}

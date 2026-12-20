@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block public %}
+<div class="auth px-3"><div class="cardx">
+<h3 class="grad fw-bold text-center">NEXORA AI</h3><p class="text-center text-secondary">{{ 'Create your account' if mode=='register' else 'Welcome back' }}</p>
+<form method="post">
+{% if mode=='register' %}<input class="form-control mb-3" name="name" placeholder="Full name" required>{% endif %}
+<input class="form-control mb-3" type="email" name="email" placeholder="Email" required>
+<input class="form-control mb-3" type="password" name="password" placeholder="Password" required>
+<button class="btn btn-nx w-100">{{ 'Register' if mode=='register' else 'Login' }}</button></form>
+<p class="text-center mt-3 mb-0 small">{% if mode=='login' %}New here? <a href="{{ url_for('register') }}">Register</a><br><span class="text-secondary">Demo: demo@nexora.ai / demo123</span>{% else %}Have an account? <a href="{{ url_for('login') }}">Login</a>{% endif %}</p>
+</div></div>{% endblock %}
