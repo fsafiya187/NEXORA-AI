@@ -2,7 +2,9 @@
 
 ### Intelligent Personal Decision & Productivity Assistant
 
-<p align="center">   A Python-Based Smart Productivity Management System </p>
+<p align="center">
+  A Python-Based Smart Productivity Management System
+</p>
 
 ---
 
