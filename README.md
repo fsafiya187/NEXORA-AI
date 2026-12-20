@@ -25,7 +25,7 @@
 
 ## 🌐 Live Demo
 
-**Live Application:** [Click Here to Visit NEXORA AI]()https://fsafiya187.github.io/NEXORA-AI/
+**Live Application:** [Click Here to Visit NEXORA AI](https://fsafiya187.github.io/NEXORA-AI/)
 
 **GitHub Repository:** [NEXORA AI](https://github.com/fsafiya187/NEXORA-AI)
 
